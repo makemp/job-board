@@ -1,7 +1,6 @@
 # README
 ## What is this?
 This is a production-grade rails application - a job board for drillin/mining-related jobs.
-It is already deployed and you can visit it at https://drillcrew.work/
 
 ## Noticable features/tech stack used:
 - Adding a job posting using Gemini integration. You give a url to the offer and html/content of the offer. It builds a nice job posting from that.
