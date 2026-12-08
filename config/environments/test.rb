@@ -40,6 +40,10 @@ Rails.application.configure do
 
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = {host: "example.com"}
+  # Stripe::CheckoutSessionService reads this hash when it loads; leave the host
+  # out so redirects (e.g. Devise's sign-in redirect) stay on the test server.
+  # The service takes its host from RAILS_WEB_URL instead, as in production.
+  config.action_controller.default_url_options = {}
 
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr

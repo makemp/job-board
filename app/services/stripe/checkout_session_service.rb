@@ -81,8 +81,10 @@ module Stripe
       {customer_email: order_placement.email, customer_creation: "always"}
     end
 
+    # Local hosts (an IP address or localhost) need the port; real domains don't.
     def host
-      (HOST[/\d*/] || HOST[/localhost/]) ? "#{HOST}:#{PORT}" : HOST
+      local_host = HOST.match?(/\A[\d.]+\z/) || HOST.start_with?("localhost")
+      (local_host && PORT.present?) ? "#{HOST}:#{PORT}" : HOST
     end
 
     attr_reader :order_placement
